@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #05060c;
+  --bg-surface: #0b1020;
+  --bg-elevated: rgba(11, 16, 32, 0.78);
+  --accent-1: #2563ff;
+  --accent-2: #7c5cff;
+  --accent-3: #22d3ee;
+  --glow-1: rgba(37, 99, 255, 0.45);
+  --glow-2: rgba(124, 92, 255, 0.42);
+  --glow-3: rgba(34, 211, 238, 0.35);
+  --text-main: #f5f7ff;
+  --text-muted: #b4bed8;
+  --text-subtle: #8b98ba;
+  --border-glass: rgba(180, 198, 255, 0.14);
+}
+
+[data-theme='aurora'] {
+  --accent-1: #10b981;
+  --accent-2: #06b6d4;
+  --accent-3: #34d399;
+  --glow-1: rgba(16, 185, 129, 0.42);
+  --glow-2: rgba(6, 182, 212, 0.4);
+  --glow-3: rgba(52, 211, 153, 0.35);
+}
+
+[data-theme='nova'] {
+  --accent-1: #8b5cf6;
+  --accent-2: #ec4899;
+  --accent-3: #60a5fa;
+  --glow-1: rgba(139, 92, 246, 0.45);
+  --glow-2: rgba(236, 72, 153, 0.42);
+  --glow-3: rgba(96, 165, 250, 0.35);
+}
+
+[data-theme='solar'] {
+  --accent-1: #f59e0b;
+  --accent-2: #f97316;
+  --accent-3: #fde047;
+  --glow-1: rgba(245, 158, 11, 0.42);
+  --glow-2: rgba(249, 115, 22, 0.4);
+  --glow-3: rgba(253, 224, 71, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-padding-top: 96px;
+}
+
+body {
+  overflow-x: hidden;
+  background: radial-gradient(circle at 20% 0%, rgba(37, 99, 255, 0.14), transparent 38%),
+    radial-gradient(circle at 82% 18%, rgba(124, 92, 255, 0.12), transparent 36%),
+    var(--bg-void);
+  min-height: 100vh;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05060c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-3), var(--accent-1));
+}
+
+/* Reusable glass & gradient classes */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(16, 23, 46, 0.72), rgba(7, 10, 22, 0.82));
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gradient-text {
+  background: linear-gradient(105deg, var(--accent-1) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-border-glow {
+  border-color: color-mix(in srgb, var(--accent-1) 50%, transparent);
+  box-shadow: 0 0 28px -8px var(--glow-1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(rgba(160, 185, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 185, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Shimmer beam animation */
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes borderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 7s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scanLine 5s linear infinite;
+}
+
+/* Film grain texture overlay (ultra subtle) */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* 3D perspective utility */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+/* Print styles for Quick View */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b1020 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
