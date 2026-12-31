@@ -11,13 +11,25 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || window.innerWidth < 768) return;
+    let raf = null;
+    let latest = { x: 0, y: 0 };
     const handleMove = (e) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      setParallax({ x: nx, y: ny });
+      latest = {
+        x: (e.clientX / window.innerWidth - 0.5) * 2,
+        y: (e.clientY / window.innerHeight - 0.5) * 2,
+      };
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          setParallax(latest);
+          raf = null;
+        });
+      }
     };
     window.addEventListener('pointermove', handleMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handleMove);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const scrollToProjects = () => {
@@ -30,39 +42,63 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
       className="relative flex min-h-screen flex-col justify-end overflow-hidden pt-[84px]"
     >
       {/* Subtle architectural background grid */}
-      <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_78%)]" />
+      <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_78%)]" />
 
       {/* Deep cinematic studio spotlight behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[14%] left-1/2 h-[640px] w-[640px] -translate-x-1/2 rounded-full opacity-45 blur-[145px] animate-pulse-slow"
+        className="pointer-events-none absolute top-[14%] left-1/2 h-[640px] w-[640px] -translate-x-1/2 rounded-full opacity-40 blur-[145px] animate-pulse-slow"
         style={{
-          background: 'radial-gradient(circle, var(--accent-1) 0%, var(--accent-2) 52%, transparent 78%)',
+          background:
+            'radial-gradient(circle, var(--accent-1) 0%, var(--accent-2) 52%, transparent 78%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[28%] left-1/2 h-[360px] w-[540px] -translate-x-1/2 rounded-full opacity-30 blur-[110px]"
+        className="pointer-events-none absolute top-[30%] left-1/2 h-[340px] w-[520px] -translate-x-1/2 rounded-full opacity-25 blur-[110px]"
         style={{ background: 'var(--accent-3)' }}
       />
 
-      {/* Giant faded parallax word stretching edge-to-edge behind portrait */}
+      {/* Editorial Layered FULL NAME Typography BEHIND the cutout portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[44%] sm:top-[46%] flex justify-center select-none overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-[46%] sm:top-[48%] z-[1] flex flex-col items-center justify-center select-none overflow-hidden"
         style={{
-          transform: `translate3d(${parallax.x * -32}px, calc(-50% + ${parallax.y * -14}px), 0)`,
-          transition: 'transform 0.25s ease-out',
+          transform: `translate3d(${parallax.x * -30}px, calc(-50% + ${parallax.y * -14}px), 0)`,
+          transition: 'transform 0.18s ease-out',
         }}
       >
-        <span className="font-display text-[19vw] sm:text-[17vw] lg:text-[215px] font-black tracking-[0.04em] leading-none text-white/[0.06] whitespace-nowrap">
-          PORTFOLIO
+        <span
+          className="font-display text-[17vw] sm:text-[14vw] lg:text-[178px] xl:text-[204px] font-black uppercase tracking-[0.06em] leading-[0.86] whitespace-nowrap"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(245,247,255,0.22) 0%, rgba(124,92,255,0.16) 55%, rgba(37,99,255,0.06) 100%)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent',
+            WebkitTextStroke: '1px rgba(190, 210, 255, 0.14)',
+          }}
+        >
+          {PROFILE.firstName}
+        </span>
+        <span
+          className="font-display text-[17vw] sm:text-[14vw] lg:text-[178px] xl:text-[204px] font-black uppercase tracking-[0.08em] leading-[0.88] whitespace-nowrap"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(34,211,238,0.16) 0%, rgba(37,99,255,0.14) 55%, rgba(5,6,12,0.02) 100%)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent',
+            WebkitTextStroke: '1px rgba(34, 211, 238, 0.12)',
+          }}
+        >
+          {PROFILE.lastName}
         </span>
       </div>
 
-      {/* Main Hero Grid — Seamless Frameless Portrait Overlapping PORTFOLIO */}
+      {/* Main Hero Grid — Seamless Frameless Transparent Cutout Overlapping Full Name */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-end gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-4 lg:px-8">
-        {/* Left: Bold Stacked Headline & CTAs */}
+        {/* Left: Bold Headline & Actions */}
         <motion.div
           initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -79,7 +115,7 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-extrabold leading-[1.01] tracking-tight text-white">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] font-extrabold leading-[1.02] tracking-tight text-white">
             Hi, I&apos;m{' '}
             <span className="block gradient-text drop-shadow-[0_0_32px_var(--glow-1)]">
               {PROFILE.firstName}
@@ -129,34 +165,34 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
           </div>
         </motion.div>
 
-        {/* Center: Frameless 3D Studio Blazer Cutout Standing in Front of PORTFOLIO */}
+        {/* Center: Frameless Transparent PNG Cutout Standing in Front of Full Name */}
         <motion.div
-          initial={{ opacity: 0, y: 34, scale: 0.96 }}
+          initial={{ opacity: 0, y: 36, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex items-end justify-center self-end lg:col-span-5 h-[440px] sm:h-[540px] lg:h-[calc(100vh-92px)] lg:max-h-[780px] perspective-1200"
+          className="relative flex items-end justify-center self-end lg:col-span-5 h-[440px] sm:h-[540px] lg:h-[calc(100vh-88px)] lg:max-h-[780px] perspective-1200"
         >
-          {/* Futuristic 3D orbital halo rings behind shoulders */}
+          {/* Subtle 3D orbital halo ring behind shoulders */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-[22%] left-1/2 h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] -translate-x-1/2 rounded-full border border-[var(--accent-1)]/30 opacity-70"
+            className="pointer-events-none absolute bottom-[22%] left-1/2 h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] -translate-x-1/2 rounded-full border border-[var(--accent-1)]/28 opacity-65"
             style={{
               boxShadow: 'inset 0 0 90px -15px var(--glow-1), 0 0 110px -18px var(--glow-2)',
-              transform: `translate3d(calc(-50% + ${parallax.x * -12}px), ${parallax.y * -8}px, 0)`,
-              transition: 'transform 0.35s ease-out',
+              transform: `translate3d(calc(-50% + ${parallax.x * -14}px), ${parallax.y * -8}px, 0)`,
+              transition: 'transform 0.25s ease-out',
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-[17%] left-1/2 h-[360px] w-[360px] sm:h-[470px] sm:w-[470px] -translate-x-1/2 rounded-full border border-dashed border-[var(--accent-3)]/22 animate-[spin_46s_linear_infinite]"
+            className="pointer-events-none absolute bottom-[17%] left-1/2 h-[360px] w-[360px] sm:h-[470px] sm:w-[470px] -translate-x-1/2 rounded-full border border-dashed border-[var(--accent-3)]/20 animate-[spin_46s_linear_infinite]"
           />
 
           {photoOk ? (
             <div
               className="relative h-full w-full flex items-end justify-center pointer-events-none select-none preserve-3d"
               style={{
-                transform: `translate3d(${parallax.x * 16}px, ${parallax.y * 8}px, 0) rotateY(${parallax.x * 4.5}deg) rotateX(${parallax.y * -2.2}deg)`,
-                transition: 'transform 0.25s ease-out',
+                transform: `translate3d(${parallax.x * 16}px, ${parallax.y * 8}px, 0) rotateY(${parallax.x * 4}deg) rotateX(${parallax.y * -2}deg)`,
+                transition: 'transform 0.18s ease-out',
               }}
             >
               <img
@@ -165,12 +201,8 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
                 onError={() => setPhotoOk(false)}
                 className="h-full w-auto max-w-none object-contain object-bottom"
                 style={{
-                  maskImage:
-                    'radial-gradient(ellipse 76% 88% at 50% 44%, black 58%, transparent 98%)',
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 76% 88% at 50% 44%, black 58%, transparent 98%)',
                   filter:
-                    'drop-shadow(0 -8px 46px color-mix(in srgb, var(--accent-1) 38%, transparent))',
+                    'drop-shadow(0 -10px 44px color-mix(in srgb, var(--accent-1) 36%, transparent)) drop-shadow(0 0 18px color-mix(in srgb, var(--accent-3) 18%, transparent))',
                 }}
               />
             </div>
@@ -182,10 +214,10 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
             </div>
           )}
 
-          {/* Smooth bottom obsidian seam fade melting blazer into page */}
+          {/* Soft bottom gradient fade dissolving portrait seamlessly into #05060C */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-28 bg-gradient-to-t from-[#05060C] via-[#05060C]/70 to-transparent"
+            className="pointer-events-none absolute inset-x-[-24%] bottom-0 h-28 bg-gradient-to-t from-[#05060C] via-[#05060C]/75 to-transparent"
           />
         </motion.div>
 
@@ -221,7 +253,7 @@ export default function HeroSection({ onOpenQuickView, onOpenResume }) {
         </motion.div>
       </div>
 
-      {/* Scroll indicator floating cleanly at bottom center */}
+      {/* Scroll indicator */}
       <button
         type="button"
         onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}

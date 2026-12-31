@@ -10,6 +10,7 @@ export default function PdfViewerModal({
   subtitle,
   fileUrl,
   downloadName,
+  downloadLabel = 'Download',
   expectedPath,
 }) {
   const [exists, setExists] = useState(null);
@@ -79,7 +80,7 @@ export default function PdfViewerModal({
                       className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      Open PDF
+                      Open in New Tab
                     </a>
                     <a
                       href={fileUrl}
@@ -87,7 +88,7 @@ export default function PdfViewerModal({
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-1)] px-3.5 py-2 text-xs font-semibold text-white hover:brightness-110"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      Download
+                      {downloadLabel}
                     </a>
                   </>
                 )}
@@ -111,18 +112,11 @@ export default function PdfViewerModal({
               )}
 
               {exists === true && !isMobile && (
-                <object
-                  data={viewerUrl}
-                  type="application/pdf"
-                  className="block h-full min-h-[74vh] w-full"
-                  aria-label={title}
-                >
-                  <iframe
-                    src={viewerUrl}
-                    title={title}
-                    className="h-full min-h-[74vh] w-full border-0"
-                  />
-                </object>
+                <iframe
+                  src={viewerUrl}
+                  title={title}
+                  className="block h-full min-h-[74vh] w-full border-0 bg-[#1a1d28]"
+                />
               )}
 
               {exists === true && isMobile && (
@@ -144,7 +138,7 @@ export default function PdfViewerModal({
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-1)] px-5 py-3 text-sm font-semibold text-white"
                     >
                       <ExternalLink className="h-4 w-4" />
-                      Open PDF
+                      Open in New Tab
                     </a>
                     <a
                       href={fileUrl}
@@ -152,7 +146,7 @@ export default function PdfViewerModal({
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white"
                     >
                       <Download className="h-4 w-4" />
-                      Download
+                      {downloadLabel}
                     </a>
                   </div>
                 </div>

@@ -208,6 +208,7 @@ export default function App() {
           subtitle={PROFILE.role}
           fileUrl={PROFILE.resumePath}
           downloadName="Atharav_Gavhane_Resume.pdf"
+          downloadLabel="Download Resume"
           expectedPath="public/assets/resume.pdf"
         />
 

@@ -54,12 +54,12 @@ export default function AchievementsSection() {
                 transition={{ duration: 0.5, delay: idx * 0.07 }}
               >
                 <TiltCard className="glass-panel group flex h-full flex-col overflow-hidden rounded-3xl transition-all hover:accent-border-glow">
-                  {/* Full uncropped certificate image preview */}
+                  {/* Unique certificate image preview (object-cover, clean aspect ratio, zero distortion) */}
                   {hasImage && (
                     <button
                       type="button"
                       onClick={() => setSelectedCert(item)}
-                      className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-[#060916] p-2 focus:outline-none cursor-pointer"
+                      className="relative block aspect-[16/11] w-full overflow-hidden border-b border-white/10 bg-[#060916] focus:outline-none cursor-pointer"
                     >
                       <img
                         src={item.certificateImage}
@@ -68,7 +68,7 @@ export default function AchievementsSection() {
                         onError={() =>
                           setBrokenImages((prev) => ({ ...prev, [item.title]: true }))
                         }
-                        className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     </button>
                   )}

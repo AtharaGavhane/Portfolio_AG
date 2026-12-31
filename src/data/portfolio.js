@@ -47,7 +47,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/atharva-gavhane-5362a4299',
   github: 'https://github.com/AtharaGavhane',
   resumePath: withBase('assets/resume.pdf'),
-  photoPath: withBase('assets/photo.jpg'),
+  photoPath: withBase('assets/hero-cutout.png'),
   about:
     'B.E. graduate in Artificial Intelligence & Data Science and certified Full-Stack Developer. I build production-grade software, scalable REST APIs and responsive mobile-first web apps in Agile environments, using Java, Python, JavaScript, Spring Boot, Flask and React.js.',
   tagline:
